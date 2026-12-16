@@ -23,7 +23,7 @@ import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Schema from "effect/Schema";
 import * as Redacted from "effect/Redacted";
-import * as AlchemyTest from "alchemy/Test/Bun";
+import * as AlchemyTest from "@alchemy.run/test/Bun";
 import * as Output from "alchemy/Output";
 import { SopsFile, SopsFileProvider } from "../src/resource.ts";
 import { runSopsAge } from "../src/sops-age.ts";

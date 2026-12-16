@@ -1,7 +1,7 @@
 import { expect, test as bunTest } from "bun:test";
 import * as Credentials from "@distilled.cloud/cloudflare/Credentials";
 import { Retry } from "@distilled.cloud/cloudflare";
-import * as Test from "alchemy/Test/Bun";
+import * as Test from "@alchemy.run/test/Bun";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -21,7 +21,7 @@ const cloudflare = createMockCloudflare();
 
 const providers = Layer.mergeAll(
   Credentials.fromApiToken({
-    apiToken: "test-token",
+    apiToken: Redacted.make("test-token"),
     apiBaseUrl: cloudflare.baseUrl,
   }),
   Layer.succeed(Retry.Retry, { while: () => false }),
