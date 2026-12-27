@@ -1,9 +1,9 @@
 import { afterAll, expect, test as bunTest } from "bun:test";
 import * as Credentials from "@distilled.cloud/cloudflare/Credentials";
 import { Retry } from "@distilled.cloud/cloudflare";
-import * as GitHub from "alchemy/GitHub";
+import * as GitHub from "@alchemy.run/github";
 import * as Provider from "alchemy/Provider";
-import * as Test from "alchemy/Test/Bun";
+import * as Test from "@alchemy.run/test/Bun";
 import { SopsFileProvider } from "effect-sops";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -99,7 +99,7 @@ const cloudflare = createMockCloudflare();
 const { test: cloudflareTest } = Test.make({
   providers: Layer.mergeAll(
     Credentials.fromApiToken({
-      apiToken: "test-token",
+      apiToken: Redacted.make("test-token"),
       apiBaseUrl: cloudflare.baseUrl,
     }),
     Layer.succeed(Retry.Retry, { while: () => false }),

@@ -1,6 +1,6 @@
 import { expect } from "bun:test";
 import * as Output from "alchemy/Output";
-import * as Test from "alchemy/Test/Bun";
+import * as Test from "@alchemy.run/test/Bun";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
