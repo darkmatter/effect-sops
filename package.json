@@ -3,6 +3,9 @@
   "version": "0.12.2",
   "description": "Effect-native SOPS Schema decoding and optional Alchemy resources with redacted secret outputs.",
   "type": "module",
+  "bin": {
+    "effect-sops-keyservice": "./dist/keyservice-cli.js"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/darkmatter/effect-sops.git"
@@ -50,6 +53,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "build:bin": "bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist-bin/effect-sops-keyservice src/keyservice-cli.ts",
     "check": "tsc --noEmit",
     "prepack": "bun run build",
     "release": "release-it",
@@ -75,29 +79,36 @@
   "dependencies": {
     "@drkmttr/sops-age": "^4.1.0",
     "@grpc/grpc-js": "^1.14.6",
-    "@noble/ciphers": "^1.3.0",
+    "@noble/ciphers": "^2.0.0",
     "@noble/hashes": "^2.0.0",
-    "age-encryption": "^0.3.0",
+    "age-encryption": "^0.4.0",
     "dotenv": "^18.0.7",
     "protobufjs": "^8.8.1",
     "yaml": "^2.8.1"
   },
   "devDependencies": {
-    "@distilled.cloud/cloudflare": "1.0.0-rc.13",
-    "@effect/platform-bun": "4.0.6",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/github": "2.0.0-beta.88",
+    "@alchemy.run/test": "2.0.0-beta.88",
+    "@distilled.cloud/cloudflare": "1.0.0-rc.23",
+    "@effect/platform-bun": "4.2.1",
     "@types/bun": "^1.3.2",
-    "alchemy": "2.0.0-beta.83",
-    "effect": "4.0.6",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1",
     "expect-type": "1.4.0",
-    "release-it": "21.1.1",
+    "release-it": "21.3.0",
     "typescript": "^7.0.0"
   },
   "peerDependencies": {
+    "@alchemy.run/github": "2.0.0-beta.88",
     "@distilled.cloud/cloudflare": "^1.0.0-rc.13",
-    "alchemy": "2.0.0-beta.83",
+    "alchemy": "2.0.0-beta.88",
     "effect": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "@alchemy.run/github": {
+      "optional": true
+    },
     "@distilled.cloud/cloudflare": {
       "optional": true
     },
