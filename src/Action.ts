@@ -1,6 +1,6 @@
 import { defaultDecrypt } from "./backend.js";
 import type { SopsKeyServiceOptions } from "./keyservice-options.js";
-import * as secretsStore from "@distilled.cloud/cloudflare/secrets-store";
+import * as secretsStore from "@distilled.cloud/cloudflare/unstable/secrets_store";
 import { Action, Stage } from "alchemy";
 import type * as Output from "alchemy/Output";
 import * as Effect from "effect/Effect";
@@ -161,9 +161,9 @@ export function CloudflareSopsSecrets(
 export const CloudflareSopsSecretsAction = Action(
   "Sops.CloudflareSecrets",
   Effect.gen(function* () {
-    const createSecret = yield* secretsStore.createStoreSecret;
-    const deleteSecret = yield* secretsStore.deleteStoreSecret;
-    const patchSecret = yield* secretsStore.patchStoreSecret;
+    const createSecret = yield* secretsStore.createSecret;
+    const deleteSecret = yield* secretsStore.deleteSecret;
+    const patchSecret = yield* secretsStore.editSecret;
 
     return Effect.fn(function* (input: CloudflareSopsSecretsActionInput) {
       // `alchemy dev` runs the Worker locally and forwards Secrets Store
@@ -204,7 +204,7 @@ export const CloudflareSopsSecretsAction = Action(
       );
       const imports = planCloudflareSecretImports(materialized.flat, input);
       const scopes = [...(input.scopes ?? ["workers"])];
-      const listed = yield* secretsStore.listStoreSecrets
+      const listed = yield* secretsStore.listSecrets
         .items({
           accountId: input.store.accountId,
           storeId: input.store.storeId,
@@ -218,7 +218,7 @@ export const CloudflareSopsSecretsAction = Action(
       const createBody = (item: CloudflareSecretImport) => ({
         name: item.name,
         scopes,
-        value: Redacted.value(item.value),
+        value: item.value,
         ...(input.comment !== undefined ? { comment: input.comment } : {}),
       });
 
@@ -230,7 +230,7 @@ export const CloudflareSopsSecretsAction = Action(
         });
 
       const findByName = (name: string) =>
-        secretsStore.listStoreSecrets
+        secretsStore.listSecrets
           .items({
             accountId: input.store.accountId,
             storeId: input.store.storeId,
