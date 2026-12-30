@@ -91,7 +91,7 @@
     "@alchemy.run/github": "2.0.0-beta.88",
     "@alchemy.run/test": "2.0.0-beta.88",
     "@distilled.cloud/cloudflare": "1.0.0-rc.23",
-    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-bun": "4.2.2",
     "@types/bun": "^1.3.2",
     "alchemy": "2.0.0-beta.88",
     "effect": "4.2.1",
