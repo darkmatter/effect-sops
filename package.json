@@ -101,7 +101,7 @@
   },
   "peerDependencies": {
     "@alchemy.run/github": "2.0.0-beta.88",
-    "@distilled.cloud/cloudflare": "^1.0.0-rc.13",
+    "@distilled.cloud/cloudflare": "^1.0.0-rc.25",
     "alchemy": "2.0.0-beta.88",
     "effect": "^4.0.0"
   },
